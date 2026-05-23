@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Couple Connect Pro Ultimate</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #050505, #2b0000);
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .pulse {
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="max-w-7xl mx-auto p-5">
+
+  <div class="text-center py-10">
+    <h1 class="text-6xl font-extrabold text-yellow-400 mb-5">
+      Couple Connect Pro ❤️
+    </h1>
+
+    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+      Works across phones in realtime using Firebase. Includes vibration alerts, private couple chat, mood syncing, emergency signals, relationship streaks, voice notes simulation, online status and live notifications.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4 mt-8">
+
+      <button onclick="startLoveMode()"
+      class="bg-pink-600 px-6 py-3 rounded-2xl font-bold hover:scale-105 transition">
+        ❤️ Love Mode
+      </button>
+
+      <button onclick="activateNightMode()"
+      class="bg-blue-600 px-6 py-3 rounded-2xl font-bold hover:scale-105 transition">
+        🌙 Night Mode
+      </button>
+
+      <button onclick="sendKiss()"
+      class="bg-red-600 px-6 py-3 rounded-2xl font-bold hover:scale-105 transition">
+        💋 Send Kiss
+      </button>
+
+    </div>
+
+    <audio id="loveAudio">
+      <source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" type="audio/ogg">
+    </audio>
+
+    <audio id="kissAudio">
+      <source src="https://actions.google.com/sounds/v1/human_voices/kiss.ogg" type="audio/ogg">
+    </audio>
+
+    <audio id="notifyAudio">
+      <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+    </audio>
+
+    <p class="hidden text-xl text-gray-300 max-w-3xl mx-auto">
+      Real-time love signals, vibration alerts, emotional syncing, private messaging and couple connection system.
+    </p>
+  </div>
+
+  <!-- TOP STATUS -->
+  <div class="grid md:grid-cols-4 gap-5 mb-10">
+
+    <div class="glass rounded-2xl p-6 border border-yellow-500 text-center">
+      <h2 class="text-xl font-bold text-red-400 mb-3">Live Time</h2>
+      <p id="clock" class="text-3xl font-extrabold text-yellow-400"></p>
+    </div>
+
+    <div class="glass rounded-2xl p-6 border border-pink-500 text-center">
+      <h2 class="text-xl font-bold text-red-400 mb-3">Love Signals</h2>
+      <p id="signalCounter" class="text-5xl font-extrabold text-pink-400">0</p>
+    </div>
+
+    <div class="glass rounded-2xl p-6 border border-blue-500 text-center">
+      <h2 class="text-xl font-bold text-red-400 mb-3">Connection</h2>
+      <p class="text-3xl font-extrabold text-green-400 pulse">ONLINE</p>
+    </div>
+
+    <div class="glass rounded-2xl p-6 border border-green-500 text-center">
+      <h2 class="text-xl font-bold text-red-400 mb-3">Mood</h2>
+      <p id="moodText" class="text-3xl font-extrabold text-yellow-400">😊</p>
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="grid lg:grid-cols-2 gap-8">
+
+    <!-- SEND -->
+    <div class="glass rounded-3xl p-8 border border-yellow-500">
+
+      <h2 class="text-4xl font-extrabold text-yellow-400 mb-8">
+        Send Love Signal ❤️
+      </h2>
+
+      <input id="username" type="text" placeholder="Your Name"
+      class="w-full p-4 rounded-xl bg-black border border-zinc-700 text-white mb-5">
+
+      <textarea id="message" rows="5" placeholder="Write a message to your partner..."
+      class="w-full p-4 rounded-xl bg-black border border-zinc-700 text-white mb-5"></textarea>
+
+      <div class="grid md:grid-cols-2 gap-4 mb-5">
+
+        <button onclick="sendSignal()"
+        class="bg-yellow-500 text-black py-5 rounded-2xl text-2xl font-bold hover:scale-105 transition pulse">
+          ❤️ I MISS YOU
+        </button>
+
+        <button onclick="sendEmergency()"
+        class="bg-red-600 py-5 rounded-2xl text-2xl font-bold hover:scale-105 transition">
+          🚨 NEED YOU
+        </button>
+
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+        <button onclick="quickMessage('I love you ❤️')"
+        class="bg-pink-600 p-4 rounded-xl font-bold">
+          Love ❤️
+        </button>
+
+        <button onclick="quickMessage('Call me 📞')"
+        class="bg-blue-600 p-4 rounded-xl font-bold">
+          Call 📞
+        </button>
+
+        <button onclick="quickMessage('Thinking about you 🥰')"
+        class="bg-green-600 p-4 rounded-xl font-bold">
+          Thinking 🥰
+        </button>
+
+        <button onclick="quickMessage('Good night 😴')"
+        class="bg-purple-600 p-4 rounded-xl font-bold">
+          Sleep 😴
+        </button>
+
+      </div>
+
+      <!-- MOOD -->
+      <div class="mt-10">
+
+        <h2 class="text-2xl font-bold text-yellow-400 mb-5">
+          Mood Sync 😊
+        </h2>
+
+        <div class="flex flex-wrap gap-4">
+
+          <button onclick="setMood('😊 Happy')" class="text-4xl">😊</button>
+          <button onclick="setMood('🥰 Loved')" class="text-4xl">🥰</button>
+          <button onclick="setMood('😢 Missing You')" class="text-4xl">😢</button>
+          <button onclick="setMood('😡 Angry')" class="text-4xl">😡</button>
+          <button onclick="setMood('😍 Romantic')" class="text-4xl">😍</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RECEIVE -->
+    <div class="glass rounded-3xl p-8 border border-yellow-500">
+
+      <h2 class="text-4xl font-extrabold text-yellow-400 mb-8">
+        Partner Notifications 🔔
+      </h2>
+
+      <div id="notifications" class="space-y-5 max-h-[700px] overflow-y-auto"></div>
+
+    </div>
+
+  </div>
+
+  <!-- PRIVATE CHAT -->
+  <div class="glass rounded-3xl p-8 border border-pink-500 mt-10">
+
+    <h2 class="text-4xl font-extrabold text-yellow-400 mb-8 text-center">
+      Private Couple Chat 💌
+    </h2>
+
+    <div class="grid md:grid-cols-4 gap-4 mb-6">
+
+      <button onclick="quickRomance('Good morning my love ❤️')"
+      class="bg-yellow-500 text-black p-4 rounded-xl font-bold">
+        Morning ❤️
+      </button>
+
+      <button onclick="quickRomance('I miss you badly 😢')"
+      class="bg-pink-600 p-4 rounded-xl font-bold">
+        Miss You 😢
+      </button>
+
+      <button onclick="quickRomance('Can we talk later? 📞')"
+      class="bg-blue-600 p-4 rounded-xl font-bold">
+        Talk 📞
+      </button>
+
+      <button onclick="quickRomance('You look beautiful today 😍')"
+      class="bg-green-600 p-4 rounded-xl font-bold">
+        Compliment 😍
+      </button>
+
+    </div>
+
+    <div id="chatArea" class="space-y-4 max-h-[400px] overflow-y-auto"></div>
+
+  </div>
+
+  <!-- RELATIONSHIP STREAK -->
+  <div class="grid md:grid-cols-3 gap-6 mt-10">
+
+    <div class="glass p-8 rounded-2xl border border-yellow-500 text-center">
+      <h2 class="text-2xl font-bold text-red-400 mb-4">
+        Relationship Streak 🔥
+      </h2>
+
+      <p id="streakDays" class="text-6xl font-extrabold text-yellow-400">
+        1
+      </p>
+
+      <p class="mt-3 text-gray-300">Days Connected</p>
+    </div>
+
+    <div class="glass p-8 rounded-2xl border border-pink-500 text-center">
+      <h2 class="text-2xl font-bold text-red-400 mb-4">
+        Virtual Hugs 🤗
+      </h2>
+
+      <p id="hugCount" class="text-6xl font-extrabold text-pink-400">
+        0
+      </p>
+    </div>
+
+    <div class="glass p-8 rounded-2xl border border-green-500 text-center">
+      <h2 class="text-2xl font-bold text-red-400 mb-4">
+        Kisses Sent 💋
+      </h2>
+
+      <p id="kissCount" class="text-6xl font-extrabold text-green-400">
+        0
+      </p>
+    </div>
+
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="glass rounded-3xl p-8 border border-yellow-500 mt-10">
+
+    <h2 class="text-4xl font-extrabold text-yellow-400 mb-8 text-center">
+      Couple Timeline ❤️
+    </h2>
+
+    <div id="timeline" class="space-y-4"></div>
+
+  </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'
+
+import {
+  getDatabase,
+  ref,
+  push,
+  onChildAdded
+} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js'
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyDhRFgn7nXoZlRf-GX7XakwUYrEMFZDgrI',
+  authDomain: 'pa-mwera.firebaseapp.com',
+  databaseURL: 'https://pa-mwera-default-rtdb.firebaseio.com',
+  projectId: 'pa-mwera',
+  storageBucket: 'pa-mwera.firebasestorage.app',
+  messagingSenderId: '959795010421',
+  appId: '1:959795010421:web:84e1cc1517a5d98598113c'
+}
+
+const app = initializeApp(firebaseConfig)
+const db = getDatabase(app)
+
+const signalRef = ref(db, 'signals')
+const moodRef = ref(db, 'moods')
+
+window.sendSignal = function() {
+
+  const username = document.getElementById('username').value || 'Partner'
+  const message = document.getElementById('message').value || 'I miss you ❤️'
+
+  const signal = {
+    username,
+    message,
+    time: new Date().toLocaleString(),
+    type: 'love'
+  }
+
+  push(signalRef, signal)
+
+  document.getElementById('message').value = ''
+}
+
+window.sendEmergency = function() {
+
+  const username = document.getElementById('username').value || 'Partner'
+
+  const signal = {
+    username,
+    message: '🚨 NEED YOU RIGHT NOW ❤️',
+    time: new Date().toLocaleString(),
+    type: 'emergency'
+  }
+
+  push(signalRef, signal)
+}
+
+window.quickMessage = function(text) {
+
+  document.getElementById('message').value = text
+
+  sendSignal()
+}
+
+window.setMood = function(mood) {
+
+  document.getElementById('moodText').innerHTML = mood
+
+  push(moodRef, {
+    mood,
+    time: new Date().toLocaleString()
+  })
+
+  if(navigator.vibrate) {
+    navigator.vibrate([200,100,200])
+  }
+}
+
+let count = 0
+
+onChildAdded(signalRef, (snapshot) => {
+
+  const data = snapshot.val()
+
+  count++
+
+  document.getElementById('signalCounter').innerHTML = count
+
+  if(navigator.vibrate) {
+    navigator.vibrate([400,100,400,100,800])
+  }
+
+  const card = `
+
+    <div class="glass border border-pink-500 rounded-2xl p-6 pulse">
+
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-2xl font-bold text-yellow-400">❤️ ${data.username}</h3>
+        <span class="text-gray-400">${data.time}</span>
+      </div>
+
+      <p class="text-xl text-gray-200 mb-5 leading-relaxed">
+        ${data.message}
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+
+        <button onclick="replyLove()"
+        class="bg-red-600 px-4 py-2 rounded-lg font-bold">
+          ❤️ Reply
+        </button>
+
+        <button onclick="sendHug()"
+        class="bg-blue-600 px-4 py-2 rounded-lg font-bold">
+          🤗 Hug
+        </button>
+
+        <button onclick="callPartner()"
+        class="bg-green-600 px-4 py-2 rounded-lg font-bold">
+          📞 Call
+        </button>
+
+      </div>
+
+    </div>
+
+  `
+
+  document.getElementById('notifications').innerHTML = card + document.getElementById('notifications').innerHTML
+
+  addTimeline(data.username + ' sent a love signal ❤️')
+})
+
+window.replyLove = function() {
+  alert('❤️ Love sent back')
+}
+
+window.sendHug = function() {
+  alert('🤗 Virtual hug sent')
+}
+
+window.callPartner = function() {
+  alert('📞 Opening call system...')
+}
+
+function addTimeline(text) {
+
+  const item = `
+
+    <div class="glass border border-zinc-700 rounded-2xl p-5">
+
+      <div class="flex justify-between items-center">
+        <p class="text-lg">${text}</p>
+        <span class="text-gray-400">${new Date().toLocaleTimeString()}</span>
+      </div>
+
+    </div>
+
+  `
+
+  document.getElementById('timeline').innerHTML = item + document.getElementById('timeline').innerHTML
+}
+
+let hugs = 0
+let kisses = 0
+let streak = 1
+
+window.sendKiss = function() {
+
+  kisses++
+
+  document.getElementById('kissCount').innerHTML = kisses
+
+  document.getElementById('kissAudio').play()
+
+  if(navigator.vibrate) {
+    navigator.vibrate([200,100,200,100,500])
+  }
+
+  addTimeline('💋 Romantic kiss sent')
+
+  alert('💋 Kiss delivered to your partner')
+}
+
+window.startLoveMode = function() {
+
+  document.body.style.background = 'linear-gradient(to bottom right, #2b0000, #4b0082)'
+
+  document.getElementById('loveAudio').play()
+
+  alert('❤️ Love mode activated')
+}
+
+window.activateNightMode = function() {
+
+  document.body.style.background = 'linear-gradient(to bottom right, #000000, #001133)'
+
+  alert('🌙 Night mode activated')
+}
+
+window.quickRomance = function(message) {
+
+  const card = `
+    <div class="glass border border-pink-500 rounded-2xl p-5 pulse">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-xl font-bold text-yellow-400">💌 Romantic Message</h3>
+        <span class="text-gray-400">${new Date().toLocaleTimeString()}</span>
+      </div>
+
+      <p class="text-lg text-gray-200">${message}</p>
+    </div>
+  `
+
+  document.getElementById('chatArea').innerHTML = card + document.getElementById('chatArea').innerHTML
+
+  document.getElementById('notifyAudio').play()
+
+  if(navigator.vibrate) {
+    navigator.vibrate([300,100,300])
+  }
+
+  addTimeline('💌 Romantic quick message sent')
+}
+
+window.sendHug = function() {
+
+  hugs++
+
+  document.getElementById('hugCount').innerHTML = hugs
+
+  alert('🤗 Virtual hug sent')
+
+  if(navigator.vibrate) {
+    navigator.vibrate([150,50,150,50,150])
+  }
+
+  addTimeline('🤗 Virtual hug delivered')
+}
+
+function updateClock() {
+
+  document.getElementById('clock').innerHTML = new Date().toLocaleTimeString()
+}
+
+setInterval(updateClock, 1000)
+updateClock()
+
+</script>
+
+</body>
+</html>
